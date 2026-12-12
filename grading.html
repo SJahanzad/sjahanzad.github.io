@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blockment · Soroush Jahanzad</title>
+<meta name="description" content="Blockment: a system in which the class grades itself and every grade is recorded on a blockchain. CHI 2022 and CSCW 2024.">
+<meta property="og:title" content="Blockment · Soroush Jahanzad">
+<meta property="og:description" content="Blockment: a system in which the class grades itself and every grade is recorded on a blockchain. CHI 2022 and CSCW 2024.">
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Schibsted+Grotesk:wght@400;500&family=Vazirmatn:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<div class="shell">
+  <header class="site"><a href="index.html">Soroush Jahanzad</a></header>
+  <main>
+  <article class="page">
+  <h1>Blockment: A peer-grading system on a blockchain</h1>
+  <ul class="facts"><li>Research assistant</li><li>IPM</li><li>2021–2023</li><li>Python, JavaScript</li></ul>
+  <div class="body">
+  <p>
+    In large courses, a few teaching assistants grade a pile of homework, and students receive grades they cannot question.
+    Blockment lets the class grade itself and records every grade on a blockchain, so anyone can trace how it was given.
+    Most of my work was the core design of how the system works. I also worked on the web app, writing the back end for assignments and grading and contributing to the front end.
+    I was an equal-contribution author, working with <a href="https://scholar.google.com/citations?user=YP90oGMAAAAJ&amp;hl=en">Dr. Sharareh Alipour</a>.
+  </p>
+  <div class="gallery fit">
+    <figure style="flex: 1"><img src="media/grading-flow.jpg" alt="Diagram: a student uploads homework, it is broadcast to the class, classmates and the teacher grade it, students mine to certify the grading, and a new block joins the chain" width="1200" height="660" loading="lazy"><figcaption>One submission, from upload to block</figcaption></figure>
+  </div>
+  <p>
+    Each submission is sent anonymously to at least three classmates, and the teaching assistants and instructor can grade it too.
+    Other students act as miners, checking the grading and adding it to the chain.
+    Mining power comes from reputation, earned when your work and grading are rated well, so blocks from reliable graders are more likely to be accepted.
+    Students also need a token, <em>Stamina</em>, to submit. Each submission costs one, and each assessment of a classmate's work earns two, so students have to grade in order to keep submitting.
+    To students, the app looks like a regular course page: their own upload on one side and a classmate's solution to grade on the other.
+  </p>
+  <div class="gallery fit pair">
+    <figure style="flex: 1.86"><img src="media/grading-homework-page.jpg" alt="Homework 3 page with an upload-answer card on the left and an assess-others'-answers card with score and comment fields on the right" width="1280" height="689" loading="lazy"><figcaption>Submit on the left, grade a classmate on the right</figcaption></figure>
+    <figure style="flex: 2.4"><img src="media/grading-use-cases.jpg" alt="Use-case diagram: students join classes, upload solutions, assess and certify assignments, and object to scores; teachers create classes, set assignments, and upload answer keys" width="1200" height="500" loading="lazy"><figcaption>What students and teachers can do</figcaption></figure>
+  </div>
+  <p>
+    We tested it in two undergraduate classes with 52 students, grading the same homework once by the instructor and once by the class.
+    The averages were almost identical (76.3 and 76.9 out of 100), so the class did not inflate grades.
+    Students rated peer grading as fairer (8.5 against 7.9 out of 10) and faster (7.8 against 5.5).
+    In think-aloud sessions with 11 more students, the main confusion was having to submit your own answer before grading others.
+  </p>
+  <p>
+    We first presented the idea at CHI 2022 and published the full system, with the app and the studies, at CSCW 2024.
+    A version for Massive Open Online Courses (MOOCs) won a bronze medal at the International Blockchain Olympiad 2022; the video shows its prototype.
+  </p>
+  <figure class="media"><video src="media/grading-prototype.mp4" poster="media/grading-prototype-poster.jpg" width="1280" height="720" controls muted playsinline preload="metadata" aria-label="Walkthrough of the Blockment prototype: the landing page, logging in, the course list, a homework page, uploading an answer, and grading a classmate's solution."></video><figcaption>A walkthrough of the prototype of the MOOC version</figcaption></figure>
+  <p class="credits">With Sina Elahimanesh, Iman Mohammadi, Parimehr Morassafar, and Seyed Parsa Neshaei. Supervised by Dr. Sharareh Alipour, with Prof. Mojtaba Tefagh.</p>
+  <p class="links">
+    <a href="https://doi.org/10.1145/3637350">CSCW paper</a><a href="https://doi.org/10.1145/3491101.3519682">CHI paper</a><a href="https://www.youtube.com/watch?v=0t-s0dOp6xk">CHI talk</a><a href="https://github.com/Blockment">Code</a>
+  </p>
+  <p class="back"><a href="index.html#projects">← All projects</a></p>
+  </div>
+  </article>
+  </main>
+</div>
+</body>
+</html>

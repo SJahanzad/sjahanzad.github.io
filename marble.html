@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mARble run · Soroush Jahanzad</title>
+<meta name="description" content="mARble run: a mixed reality game where you draw marble tracks in the air with a Magic Leap 2.">
+<meta property="og:title" content="mARble run · Soroush Jahanzad">
+<meta property="og:description" content="mARble run: a mixed reality game where you draw marble tracks in the air with a Magic Leap 2.">
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Schibsted+Grotesk:wght@400;500&family=Vazirmatn:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<div class="shell">
+  <header class="site"><a href="index.html">Soroush Jahanzad</a></header>
+  <main>
+  <article class="page">
+  <h1>Drawing marble tracks in mixed reality</h1>
+  <ul class="facts"><li>mARble run</li><li>Mixed Reality course project</li><li>ETH Zurich, Fall 2024</li><li>Magic Leap 2, Unity</li></ul>
+  <div class="body">
+  <p>
+    mARble run is a mixed reality game for the Magic Leap 2 that my teammates and I built in Unity.
+    You draw a track in the air with the controller and drop a marble at the top. It then rolls down with real physics, through funnels and over seesaws, across your real desk, and into a goal bowl.
+  </p>
+  <p>
+    While you hold the bumper and draw, we record the controller's position every frame and show the path as a dotted line.
+    When you release it, we fit a Bézier curve through the points and sweep a half-pipe along the curve to build the track and its collider.
+  </p>
+  <div class="gallery fit pair">
+    <figure style="flex: 1.75"><img src="media/marble-splines.jpg" alt="Four Bézier splines drawn over a plane in the Unity editor" width="906" height="519" loading="lazy"><figcaption>Drawn paths as Bézier curves</figcaption></figure>
+    <figure style="flex: 1.63"><img src="media/marble-mesh.jpg" alt="Red half-pipe track meshes built along the same splines" width="907" height="555" loading="lazy"><figcaption>The half-pipe tracks built along them</figcaption></figure>
+  </div>
+  <div class="gallery fit pair">
+    <figure style="flex: 1"><img src="media/marble-store.jpg" alt="Floating store panel with funnel, chute, seesaw, and bowl blocks" width="480" height="534" loading="lazy"><figcaption>The floating block store</figcaption></figure>
+    <figure style="flex: 1"><img src="media/marble-track.jpg" alt="A tall spiralling track with funnels ending in two bowls, seen through the headset" width="480" height="534" loading="lazy"><figcaption>A finished track in our lab</figcaption></figure>
+  </div>
+  <p>
+    We also built a floating store for marbles and special blocks, grabbing and rotating pieces, an erase mode, and plane detection, so the real environment, like the tables and floors, becomes part of the run.
+    We chose the controller over hand tracking because people often drew outside the view of the headset's cameras, and we wanted to support that.
+  </p>
+  <p>
+    In our user study with 11 participants, on a scale from 1 to 7, “It is fun to use” scored 6.5, and overall satisfaction averaged 6.1.
+  </p>
+  <figure class="media"><video src="media/marble-teaser.mp4" poster="media/marble-poster.jpg" width="480" height="540" controls muted loop playsinline preload="metadata" aria-label="Teaser filmed through the Magic Leap 2: drawing pink tracks in the air, adding funnels and a goal bowl, and rolling marbles down them."></video><figcaption>Playthrough recorded through the Magic Leap 2 headset</figcaption></figure>
+  <p class="credits">With Edoardo Negri, Cyril Pomsar, and Aaron Zürcher. Supervised by Marcel Lancelle.</p>
+  <p class="links">
+    <a href="https://github.com/EdoardoNegri/mARble-run">Code</a><a href="https://github.com/EdoardoNegri/mARble-run/blob/main/Final_Report.pdf">Report</a><a href="https://github.com/EdoardoNegri/mARble-run/blob/main/Poster.pdf">Poster</a>
+  </p>
+  <p class="back"><a href="index.html#projects">← All projects</a></p>
+  </div>
+  </article>
+  </main>
+</div>
+</body>
+</html>

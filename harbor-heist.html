@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbor Heist · Soroush Jahanzad</title>
+<meta name="description" content="Harbor Heist: a 2v2 pirate game in which two crews race to supply their ships, built on MonoGame at ETH Zurich's Game Programming Lab.">
+<meta property="og:title" content="Harbor Heist · Soroush Jahanzad">
+<meta property="og:description" content="Harbor Heist: a 2v2 pirate game in which two crews race to supply their ships, built on MonoGame at ETH Zurich's Game Programming Lab.">
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Schibsted+Grotesk:wght@400;500&family=Vazirmatn:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<div class="shell">
+  <header class="site"><a href="index.html">Soroush Jahanzad</a></header>
+  <main>
+  <article class="page">
+  <h1>Harbor Heist: A 2v2 pirate game</h1>
+  <ul class="facts"><li>Game Programming Lab</li><li>ETH Zurich, Spring 2025</li><li>C#, MonoGame, Tiled</li></ul>
+  <div class="body">
+  <p>
+    In Harbor Heist, two pirate crews gather resources around a harbor village, craft what their ship needs, and sabotage each other along the way.
+    The first crew to set sail wins.
+  </p>
+  <p>
+    My teammates and I designed and built it over one semester as part of ETH Zurich's Game Programming Lab. We used MonoGame instead of a full game engine, so we built the engine features the game needed ourselves.
+    I was the team's producer and, like everyone on the team, also a game designer.
+  </p>
+  <div class="gallery fit pair">
+    <figure style="flex: 0.75"><img src="media/harbor-heist-paper-prototype.jpg" alt="Hand-drawn tiled paper map with printed item cards and player figures, mid-game" width="600" height="800" loading="lazy"><figcaption>The paper prototype</figcaption></figure>
+    <figure style="flex: 1.6"><img src="media/harbor-heist-port-gamui-game.jpg" alt="Pixel-art harbour town with piers, workshops, two ships, and each team's order list" width="1200" height="750" loading="lazy"><figcaption>The final Port Gamui map</figcaption></figure>
+  </div>
+  <p>
+    We started with a paper prototype: a tiled map, four figures, and a metronome as the game clock.
+    Playing it showed us what the screen always had to show, namely what each ship still needs and what each workshop produces.
+    We then built the game over five releases and playtested it with new players, experienced players, and visitors at an event.
+  </p>
+  <div class="gallery fit pair">
+    <figure style="flex: 1"><img src="media/harbor-heist-lobby.jpg" alt="Lobby island with doors to three maps, a tutorial, and a character changer" width="1200" height="750" loading="lazy"><figcaption>The lobby, where you pick a map</figcaption></figure>
+    <figure style="flex: 1"><img src="media/harbor-heist-tutorial-1.jpg" alt="Tutorial map with instructions for picking up, crafting, and dropping off items" width="1200" height="750" loading="lazy"><figcaption>The playable tutorial</figcaption></figure>
+  </div>
+  <p>
+    The final game has three maps built in Tiled with dual-grid auto-tiling, workshops that show their recipe, timer, and status,
+    two character classes (faster, or able to carry more), five power-ups, and an intro that shows which workshop makes each item on your order list.
+    We also added crowds of NPC islanders who walk between the workshops and bump into players. Players can also dash into them to knock them out of the way.
+  </p>
+  <figure class="media"><video src="media/harbor-heist-trailer.mp4" poster="media/harbor-heist-trailer-poster.jpg" width="1280" height="720" controls playsinline preload="metadata" aria-label="Harbor Heist trailer: pirates arrive at the island, gather wood, rope, and iron, craft supplies, and race to their ships."></video><figcaption>The Harbor Heist trailer</figcaption></figure>
+  <p>
+    I really enjoyed creating this game with my teammates, from researching countless games to creating prototypes to seeing players have fun playing what we had built.
+    I hope to work on games again in the future!
+  </p>
+  <p class="credits">With Jens Brunner, Alexander Frey, Gilles Vogt, Tobias Boschung, and Mario San-Bento Furtado.</p>
+  <p class="links">
+    <a href="https://rabidrobin.itch.io/harborheist">Play on itch.io</a><a href="https://github.com/SJahanzad/HarbourHeist">Code</a><a href="https://gtc.inf.ethz.ch/education/game-programming-laboratory/previous-years/2025.html">Gamelab 2025</a>
+  </p>
+  <p class="back"><a href="index.html#projects">← All projects</a></p>
+  </div>
+  </article>
+  </main>
+</div>
+</body>
+</html>

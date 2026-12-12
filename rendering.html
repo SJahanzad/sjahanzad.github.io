@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building a renderer bit by bit · Soroush Jahanzad</title>
+<meta name="description" content="A path-traced image of a soul leaving its body, from ETH Zurich's Computer Graphics rendering competition.">
+<meta property="og:title" content="Building a renderer bit by bit · Soroush Jahanzad">
+<meta property="og:description" content="A path-traced image of a soul leaving its body, from ETH Zurich's Computer Graphics rendering competition.">
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Schibsted+Grotesk:wght@400;500&family=Vazirmatn:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<div class="shell">
+  <header class="site"><a href="index.html">Soroush Jahanzad</a></header>
+  <main>
+  <article class="page">
+  <h1>Building a renderer bit by bit</h1>
+  <ul class="facts"><li>Computer Graphics rendering competition, theme “In Between”</li><li>ETH Zurich, 2024</li><li>C++, Nori</li></ul>
+  <div class="body">
+  <div class="media"><img src="media/render.png" alt="Path-traced render: a glowing soul rises out of a pale body inside a glass box, surrounded by smoke, falling mirror balls, and glass crystals, under an evening sky." width="800" height="600"></div>
+  <p>
+    For the rendering competition of ETH Zurich's Computer Graphics course, with the theme “In Between”, we rendered an artist's imagining of the moment a soul leaves its body.
+    The soul glows and rises toward the light while smoke swirls around it and mirror balls fall past.
+    We rendered it with a physically based path tracer that we built on the course's Nori framework.
+  </p>
+  <h3 class="sub">What I built</h3>
+  <div class="gallery renders">
+    <figure><img src="media/cg-path-tracing.jpg" alt="Path-traced glass of water next to a dark bowl" width="800" height="600" loading="lazy"><figcaption>Path tracing with MIS</figcaption></figure>
+    <figure><img src="media/cg-caustic.jpg" alt="A mirror ball and a glass ball in a red and blue box, with a bright spot of focused light on the floor under the glass ball" width="800" height="600" loading="lazy"><figcaption>Photon mapping, with a caustic under the glass ball</figcaption></figure>
+    <figure><img src="media/cg-depth-of-field.jpg" alt="A teal cup in sharp focus in a red and blue box, with the mirror ball and walls around it blurred" width="800" height="600" loading="lazy"><figcaption>Depth of field</figcaption></figure>
+    <figure><img src="media/cg-envmap.jpg" alt="Mirror ball and a teal cup lit by an environment map" width="800" height="600" loading="lazy"><figcaption>Environment map light</figcaption></figure>
+  </div>
+  <p>
+    During the course assignments, I built the core of the renderer feature by feature. This included sampling and warping functions checked with χ² tests,
+    area lights, microfacet and dielectric materials, path tracing with multiple importance sampling, and a photon mapper.
+  </p>
+  <p>For the competition image, I added:</p>
+  <dl>
+    <dt>Spectral rendering</dt><dd>A spectral version of the MIS path tracer using hero wavelengths, with CIE color-matching functions to convert between RGB and spectra.</dd>
+    <dt>Lights at infinity</dt><dd>An environment map emitter sampled in spherical coordinates for the evening sky, and a directional light. Both required the integrators to collect light from rays that leave the scene.</dd>
+    <dt>Motion blur</dt><dd>Each ray carries a sampled time and objects carry a velocity, so the mirror balls are blurred mid-fall.</dd>
+    <dt>Depth of field</dt><dd>A thin-lens camera with aperture size and focal distance.</dd>
+    <dt>Caustics</dt><dd>A dedicated photon map that stores only photons that have passed through glass.</dd>
+    <dt>Denoising</dt><dd>I integrated Intel Open Image Denoise and wrote scripts to run it on finished renders.</dd>
+  </dl>
+  <h3 class="sub">What Kai built</h3>
+  <dl>
+    <dt>Volumes</dt><dd>Heterogeneous and emissive participating media with Henyey–Greenstein scattering, and Perlin-noise procedural volumes, used for the smoke and the glowing soul.</dd>
+    <dt>Scene</dt><dd>The meshes, modeled in Blender and MakeHuman, and the final render on ETH's Euler cluster.</dd>
+  </dl>
+  <p class="credits">With Kai Lascheit. The code is not public because it is graded coursework.</p>
+  <p class="back"><a href="index.html#projects">← All projects</a></p>
+  </div>
+  </article>
+  </main>
+</div>
+</body>
+</html>

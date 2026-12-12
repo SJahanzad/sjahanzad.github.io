@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teaching a humanoid to carry things · Soroush Jahanzad</title>
+<meta name="description" content="A Unitree G1 humanoid learns to pick up a box and carry it to a target: Soroush Jahanzad's Master's thesis at ETH Zurich.">
+<meta property="og:title" content="Teaching a humanoid to carry things · Soroush Jahanzad">
+<meta property="og:description" content="A Unitree G1 humanoid learns to pick up a box and carry it to a target: Soroush Jahanzad's Master's thesis at ETH Zurich.">
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Schibsted+Grotesk:wght@400;500&family=Vazirmatn:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<div class="shell">
+  <header class="site"><a href="index.html">Soroush Jahanzad</a></header>
+  <main>
+  <article class="page">
+  <h1>Teaching a humanoid to carry things</h1>
+  <ul class="facts"><li>Master's thesis</li><li><a href="https://crl.ethz.ch/">Computational Robotics Lab</a>, ETH Zurich</li><li>2025–2026</li><li>Isaac Lab, MuJoCo, PyTorch</li></ul>
+  <div class="body">
+  <p>
+    In my Master's thesis, I trained a single policy that makes a Unitree G1 humanoid pick up a box and carry it to a target.
+    The robot has to turn to the box, walk over, grip it from both sides, lift it, carry it to the target, and put it down, with no hand-coded switch between these stages.
+  </p>
+  <div class="gallery fit">
+    <figure style="flex: 1"><img src="media/thesis-turn.jpg" alt="The G1 turning toward a yellow box" width="400" height="600" loading="lazy"><figcaption>Turn to box</figcaption></figure>
+    <figure style="flex: 1"><img src="media/thesis-grasp.jpg" alt="The G1 bending over and gripping the box from both sides" width="400" height="600" loading="lazy"><figcaption>Grasp</figcaption></figure>
+    <figure style="flex: 1"><img src="media/thesis-targetturn.jpg" alt="The G1 holding the box and turning toward the target" width="400" height="600" loading="lazy"><figcaption>Turn to target</figcaption></figure>
+    <figure style="flex: 1"><img src="media/thesis-targetwalk.jpg" alt="The G1 walking with the box toward the green target" width="400" height="600" loading="lazy"><figcaption>Walk to target</figcaption></figure>
+    <figure style="flex: 1"><img src="media/thesis-putdown.jpg" alt="The G1 crouching to set the box on the target" width="400" height="600" loading="lazy"><figcaption>Put down</figcaption></figure>
+  </div>
+  <p>
+    I trained the policy with PPO in Isaac Lab across 4,096 parallel environments, with random box sizes, masses, and placements.
+    To make the motion natural, I used adversarial motion priors (AMP), where a discriminator compares the robot's motion with human clips of walking, lifting, and carrying from the AMASS and OMOMO datasets, which I retargeted onto the G1.
+    With a low weight on AMP, the policy still completes the task, but in an unnatural way, as in the video below.
+  </p>
+  <figure class="media"><video src="media/thesis-low-amp.mp4" poster="media/thesis-low-amp-poster.jpg" width="2040" height="720" controls muted loop playsinline preload="metadata" aria-label="Isaac Sim rollout with a low AMP weight: the G1 drops into a wide squat, shuffles to the box, and carries it to the target in an unnatural posture, next to plots of each reward term."></video><figcaption>With a low AMP weight, the task is completed in an unnatural way</figcaption></figure>
+  <p>
+    To solve this long-horizon task and make the robot go through the stages in order, I split the task into phases and gated each reward term, so that it stays off until its phase begins and saturates once the phase is done.
+    This way, the policy learns to move on to the next stage by itself.
+    The video below shows a successful run, with each reward term plotted as the robot goes through the different phases of the task.
+  </p>
+  <figure class="media"><video src="media/thesis-rewards.mp4" poster="media/thesis-rewards-poster.jpg" width="2040" height="720" controls muted loop playsinline preload="metadata" aria-label="Isaac Sim rollout: the G1 walks to a box, lifts it, carries it to the green target, and sets it down, next to plots of each reward term switching on in turn."></video><figcaption>A successful run, with each reward term plotted</figcaption></figure>
+  <p>
+    To evaluate the policy, I swept the box and the target over a grid around the robot, with 42,250 trials per sweep.
+    Within 3 m, the robot picks up the box in 62% of placements, and once it has picked up the box, it puts it on the target 86% of the time.
+    It performs worse when the box is behind it, with 73% success for boxes in front and 33% for boxes behind.
+  </p>
+  <div class="gallery fit pair">
+    <figure style="flex: 1"><img src="media/thesis-box-sweep.png" alt="Heatmap of placement success over box positions around the robot: high in a ring up to about 3 m, weaker behind the robot" width="840" height="728" loading="lazy"><figcaption>Box anywhere, target at the robot's start</figcaption></figure>
+    <figure style="flex: 1"><img src="media/thesis-target-sweep.png" alt="Heatmap of placement success over target positions around the box: mostly above 80% within about 3 m" width="840" height="728" loading="lazy"><figcaption>Box in front, target anywhere</figcaption></figure>
+  </div>
+  <p>
+    To prepare for the real robot, I added a domain-randomization curriculum (friction, link masses, pushes, actuator delay, and sensor noise)
+    and tested the policy in MuJoCo, a simulator it was never trained in.
+    The first video below shows a full run in Isaac Sim, with the task reward rising as each phase begins, and the second shows the same policy in MuJoCo.
+  </p>
+  <figure class="media"><video src="media/thesis-isaac.mp4" poster="media/thesis-isaac-poster.jpg" width="1760" height="720" controls muted loop playsinline preload="metadata" aria-label="Isaac Sim rollout: the G1 turns, walks to a yellow box, lifts it, and carries it to a green target, next to a live plot of the task reward."></video><figcaption>A full run in Isaac Sim, with the task reward</figcaption></figure>
+  <figure class="media"><video src="media/thesis-mujoco.mp4" poster="media/thesis-mujoco-poster.jpg" width="1280" height="712" controls muted loop playsinline preload="metadata" aria-label="MuJoCo sim-to-sim test: the same policy picks up an orange box and carries it to a green target."></video><figcaption>A full run in MuJoCo</figcaption></figure>
+  <p class="credits">Supervised by <a href="https://fatemehzargar.com/">Fatemeh Zargarbashi</a>, <a href="https://jin-cheng.me/">Jin Cheng</a>, and <a href="https://crl.ethz.ch/people/coros/">Prof. Stelian Coros</a>.</p>
+  <p class="links">
+    <a href="https://drive.google.com/file/d/1CiiK9x1TBMbSJjkA9226K5EyKfcNWpQZ/view?usp=sharing">Thesis report</a><a href="https://docs.google.com/presentation/d/e/2PACX-1vRaGh9DSv7Z9o08YCo8-TDp6D7E6SZfxZhSMzK6jE5KVX7UdQaONooNv0e4Ns1_hEpNbKRpwWmiJgs-/pub?start=false&amp;loop=false&amp;delayms=3000">Slides</a>
+  </p>
+  <p class="back"><a href="index.html#projects">← All projects</a></p>
+  </div>
+  </article>
+  </main>
+</div>
+</body>
+</html>
