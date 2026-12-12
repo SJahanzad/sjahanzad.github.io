@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- The 1200x630 link-preview pictures. Open with #home, #grading or #desko and take a screenshot:
+     chrome --headless=new --window-size=1200,630 --virtual-time-budget=8000 --screenshot=out.png "file://$PWD/tools/link_preview.html#home" -->
+<html lang="en">
+<meta charset="utf-8">
+<title>Link preview</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400&display=block">
+<style>
+  body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #f3f4f1; color: #17202c; }
+  section { display: none; width: 1200px; height: 630px; }
+  section:target { display: flex; align-items: center; justify-content: center; }
+  #home h1 { flex: 0 0 600px; box-sizing: border-box; padding-left: 72px; margin: 0; font: 400 112px/1.08 Literata, serif; letter-spacing: -.02em; }
+  #home img { flex: 1; min-width: 0; height: 630px; object-fit: cover; object-position: 42% 50%; }
+  #grading img, #desko img { width: 1080px; }
+</style>
+<section id="home"><h1>Soroush Jahanzad</h1><img src="../media/card-thesis.jpg" alt=""></section>
+<section id="grading"><img src="../media/card-grading.webp" alt=""></section>
+<section id="desko"><img src="../media/card-desko.webp" alt=""></section>
+</html>
