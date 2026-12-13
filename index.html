@@ -143,9 +143,10 @@
         <h3><a href="https://crl.ethz.ch/">Computational Robotics Lab</a>, ETH Zurich</h3>
         <p class="role">Master's thesis with <a href="https://crl.ethz.ch/people/coros/">Prof. Stelian Coros</a></p>
         <ul>
-          <li>Built an Isaac Sim <a href="thesis.html">pipeline</a> for humanoid–object interaction and object transportation.</li>
-          <li>Trained an RL policy for the Unitree G1 with adversarial motion priors from retargeted human motion.</li>
-          <li>Designed multi-level rewards and constraints so the policy could learn long-horizon tasks.</li>
+          <li>Trained a single PPO <a href="thesis.html">policy</a> in Isaac Lab across 4,096 parallel environments, so that a Unitree G1 grasps, carries, and places boxes without hand-coded switching between stages.</li>
+          <li>Retargeted human motion from AMASS and OMOMO onto the G1, and used adversarial motion priors to make its movement natural.</li>
+          <li>Designed phase-gated, saturating rewards so that the policy learns the long-horizon sequence on its own.</li>
+          <li>Evaluated the policy over sweeps of 42,250 trials. Within 3 m, it picks up the box for 62% of box positions and, once it has the box, places it on the target 86% of the time. It also transfers zero-shot to MuJoCo under domain randomization.</li>
         </ul>
         <p class="links">
           <a href="https://drive.google.com/file/d/1CiiK9x1TBMbSJjkA9226K5EyKfcNWpQZ/view?usp=sharing">Thesis report</a><a href="https://docs.google.com/presentation/d/e/2PACX-1vRaGh9DSv7Z9o08YCo8-TDp6D7E6SZfxZhSMzK6jE5KVX7UdQaONooNv0e4Ns1_hEpNbKRpwWmiJgs-/pub?start=false&amp;loop=false&amp;delayms=3000">Slides</a>
